@@ -1,3 +1,6 @@
+/* 書体 LINE Seed JP を Google Fonts から読み込む（@import はファイルの先頭に書く） */
+@import url("https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700&display=swap");
+
 /* ========== 色 ========== */
 :root {
   --color-background: #ffffff;
@@ -15,7 +18,7 @@ body {
   margin: 0;
   background: var(--color-background);
   color: var(--color-sub);
-  font-family: -apple-system, "Hiragino Sans", sans-serif;
+  font-family: "LINE Seed JP", "Hiragino Sans", sans-serif;
   line-height: 1.6;
 }
 
