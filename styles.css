@@ -247,3 +247,120 @@ html {
     margin: 0 auto;
   }
 }
+
+/* ========== 手順ごとのカルーセル（guide-carousel.html） ========== */
+.carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory; /* 1枚ずつ止まる */
+  scrollbar-width: none;
+}
+
+.carousel-slide {
+  flex: 0 0 100%; /* 1枚で横幅いっぱい */
+  margin: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always; /* 一度のスワイプで飛ばさない */
+}
+
+.carousel-slide figcaption {
+  margin-bottom: 8px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* 動画の左右の矢印（ページの左右の余白に置く） */
+.carousel-viewport {
+  position: relative;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: calc(50% + 24px); /* 24px は手順名の高さの半分。矢印を動画の中央に合わせる */
+  transform: translateY(-50%);
+  width: 56px;
+  height: 56px;
+  border: 3px solid var(--color-primary);
+  border-radius: 50%;
+  background: var(--color-background);
+  color: var(--color-primary);
+  display: flex;
+  justify-content: center; /* 矢印を円の中心に置く */
+  align-items: center;
+  padding: 0;
+}
+
+/* 矢印は SVG の線で描く（文字の矢印はフォントによって位置がずれる） */
+.carousel-arrow-icon {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.5; /* 矢印の太さ */
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.carousel-arrow-prev {
+  left: -64px;
+}
+
+.carousel-arrow-next {
+  right: -64px;
+}
+
+.carousel-arrow:active {
+  background: var(--color-primary-pressed);
+}
+
+.carousel-arrow:disabled {
+  opacity: 0.2;
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+/* 押せる範囲は広く、見える丸は小さくする */
+.carousel-dot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.carousel-dot::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #c5cbd3;
+  transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+/* 今表示している手順の丸 */
+.carousel-dot[aria-current="step"]::before {
+  width: 20px;
+  height: 20px;
+  background: var(--color-primary);
+}
+
+/* 横向きは、手順名と丸の分だけ動画を低くする */
+@media (orientation: landscape) {
+  /* 矢印が動画のすぐ横に来るように、動画ではなく外側の幅を狭める */
+  .carousel-viewport {
+    width: min(100%, calc((100dvh - 340px) * 16 / 9));
+    margin: 0 auto;
+  }
+
+  .carousel .carousel-slide video {
+    width: 100%;
+  }
+}

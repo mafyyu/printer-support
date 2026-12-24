@@ -10,3 +10,5 @@
 - 形式は MP4（映像 H.264、音声 AAC）にすると iPad で再生できます。
 - GitHub は 1ファイル 100MB までです。超える場合は圧縮してください。
 - GitHub Pages では Git LFS のファイルは配信できません。
+
+`steps/` には、手順ごとに分けた動画（`guide-carousel.html` 用）を置いています。

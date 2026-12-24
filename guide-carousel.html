@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>設定のしかた（手順ごと） | プリンタ サポート</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="carousel.js" defer></script>
+  <script src="idle-timer.js" defer></script>
+</head>
+<body>
+  <main class="guide">
+    <!-- 最初の画面には 1 だけを表示する -->
+    <div class="guide-screen">
+      <a class="back-link" href="index.html">← トップに戻る</a>
+      <h1 class="guide-title">
+        <span class="guide-title-text">
+          アプリ設定
+          <img class="guide-title-icon" src="icons/setup.png" alt="">
+        </span>
+      </h1>
+
+      <section class="guide-item carousel">
+        <div class="carousel-viewport">
+          <button type="button" class="carousel-arrow carousel-arrow-prev" data-move="-1" aria-label="前の手順">
+            <svg class="carousel-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </button>
+          <div class="carousel-track">
+            <figure class="carousel-slide">
+              <figcaption>プリンタを登録する</figcaption>
+              <video src="videos/steps/app-1.mp4#t=0.1" muted controls playsinline preload="metadata"></video>
+            </figure>
+            <figure class="carousel-slide">
+              <figcaption>印刷するファイルをアプリに送る</figcaption>
+              <video src="videos/steps/app-2.mp4#t=0.1" muted controls playsinline preload="metadata"></video>
+            </figure>
+            <figure class="carousel-slide">
+              <figcaption>印刷を始める</figcaption>
+              <video src="videos/steps/app-3.mp4#t=0.1" muted controls playsinline preload="metadata"></video>
+            </figure>
+          </div>
+          <button type="button" class="carousel-arrow carousel-arrow-next" data-move="1" aria-label="次の手順">
+            <svg class="carousel-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+
+        <!-- <div class="carousel-dots"></div> -->
+      </section>
+
+      <!-- 下にまだ続きがあることを示す印。押すと 2 へ移動する -->
+      <a class="scroll-hint" href="#printer" aria-label="プリンタ設定へ移動">
+        <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M6 6l18 12L42 6"/></svg>
+      </a>
+    </div>
+
+    <section id="printer" class="guide-item carousel">
+      <h2>プリンタ設定</h2>
+
+      <div class="carousel-viewport">
+        <button type="button" class="carousel-arrow carousel-arrow-prev" data-move="-1" aria-label="前の手順">
+          <svg class="carousel-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        </button>
+        <div class="carousel-track">
+          <figure class="carousel-slide">
+            <figcaption>学生証でログインする</figcaption>
+            <video src="videos/steps/printer-1.mp4#t=0.1" muted controls playsinline preload="metadata"></video>
+          </figure>
+          <figure class="carousel-slide">
+            <figcaption>用紙をセットする</figcaption>
+            <video src="videos/steps/printer-2.mp4#t=0.1" muted controls playsinline preload="metadata"></video>
+          </figure>
+          <figure class="carousel-slide">
+            <figcaption>文書を選んで印刷する</figcaption>
+            <video src="videos/steps/printer-3.mp4#t=0.1" muted controls playsinline preload="metadata"></video>
+          </figure>
+          <figure class="carousel-slide">
+            <figcaption>ログアウトする</figcaption>
+            <video src="videos/steps/printer-4.mp4#t=0.1" muted controls playsinline preload="metadata"></video>
+          </figure>
+        </div>
+        <button type="button" class="carousel-arrow carousel-arrow-next" data-move="1" aria-label="次の手順">
+          <svg class="carousel-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <!-- <div class="carousel-dots"></div> -->
+    </section>
+  </main>
+</body>
+</html>
