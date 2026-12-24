@@ -9,17 +9,28 @@
 </head>
 <body>
   <main class="guide">
-    <a class="back-link" href="index.html">← トップに戻る</a>
-    <h1>設定のしかた</h1>
-    <p class="guide-lead">印刷の前に必要な設定です。▶ を押すと動画が始まります。</p>
+    <!-- 最初の画面には 1 だけを表示する -->
+    <div class="guide-screen">
+      <a class="back-link" href="index.html">← トップに戻る</a>
+      <h1 class="guide-title">
+        <span class="guide-title-text">
+          アプリ設定
+          <img class="guide-title-icon" src="icons/setup.png" alt="">
+        </span>
+      </h1>
 
-    <section class="guide-item">
-      <h2>1. アプリ設定</h2>
-      <video src="videos/app-setting.mp4" muted controls playsinline preload="metadata"></video>
-    </section>
+      <section class="guide-item">
+        <video src="videos/app-setting.mp4" muted controls playsinline preload="metadata"></video>
+      </section>
 
-    <section class="guide-item">
-      <h2>2. プリンタ設定</h2>
+      <!-- 下にまだ続きがあることを示す印。押すと 2 へ移動する -->
+      <a class="scroll-hint" href="#printer" aria-label="プリンタ設定へ移動">
+        <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M6 6l18 12L42 6"/></svg>
+      </a>
+    </div>
+
+    <section id="printer" class="guide-item">
+      <h2>プリンタ設定</h2>
       <video src="videos/printer-setting.mp4" muted controls playsinline preload="metadata"></video>
     </section>
   </main>

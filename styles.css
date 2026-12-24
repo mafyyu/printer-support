@@ -118,6 +118,22 @@ h1 {
   text-decoration: none;
 }
 
+/* 題名は中央のまま、イラストを右横に置く（並びから外すので行の高さは変わらない） */
+.guide-title-text {
+  position: relative;
+  display: inline-block;
+}
+
+.guide-title-icon {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 100px);
+  width: 192px;
+  height: 192px;
+  transform: translateY(-50%);
+  pointer-events: none; /* 透明な部分が、近くのリンクのタップを邪魔しないように */
+}
+
 .guide-lead {
   margin: 8px 0 0;
   font-size: 1.25rem;
@@ -128,9 +144,12 @@ h1 {
   margin-top: 48px;
 }
 
+/* 2 つ目の画面の題名。1 つ目の題名（h1）と同じ見た目にする */
 .guide-item h2 {
-  margin: 0 0 16px;
-  font-size: 1.75rem;
+  margin: 0 0 48px; /* 手順名との間隔を、1 の画面とそろえる */
+  color: var(--color-primary);
+  font-size: 2.25rem;
+  text-align: center;
 }
 
 .guide-item video {
@@ -139,6 +158,55 @@ h1 {
   aspect-ratio: 16 / 9;
   border-radius: 12px;
   background: #000000;
+}
+
+/* ========== 最初の画面と、下への案内 ========== */
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory; /* 少しスクロールするだけで、1 画面ぶん移動する */
+}
+
+.guide-screen,
+#printer {
+  scroll-snap-align: start;
+}
+
+.guide-screen {
+  scroll-margin-top: 32px; /* 1 に戻ったときは、上の余白も表示する */
+}
+
+/* 1 画面ぶんの高さを確保して、2 が最初から見えないようにする（32px は上の余白） */
+.guide-screen {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 32px);
+  min-height: calc(100dvh - 32px);
+}
+
+.scroll-hint {
+  align-self: center;
+  margin-top: auto; /* 画面の下端に寄せる */
+  padding: 12px 32px; /* 指で押しやすくする */
+  color: #c5cbd3;
+}
+
+.scroll-hint svg {
+  display: block;
+  width: 64px;
+  height: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 2 へ移動したときは、2 だけが画面に映る */
+#printer {
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-top: 0;
+  padding-top: 96px; /* 題名の高さを、1 の画面とそろえる */
 }
 
 /* ========== iPad縦向き ========== */
@@ -157,6 +225,14 @@ h1 {
     padding-top: 8px;
   }
 
+  #printer {
+    padding-top: 64px;
+  }
+
+  #printer h2 {
+    margin-bottom: 32px;
+  }
+
   .back-link {
     margin-bottom: 0;
   }
@@ -166,8 +242,8 @@ h1 {
   }
 
   .guide-item video {
-    /* 300px は、動画より上にある「戻る」と題名と説明の高さの目安 */
-    width: min(100%, calc((100dvh - 300px) * 16 / 9));
+    /* 240px は、「戻る」と題名と下の印の高さの目安 */
+    width: min(100%, calc((100dvh - 240px) * 16 / 9));
     margin: 0 auto;
   }
 }
