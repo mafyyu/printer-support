@@ -371,11 +371,12 @@ html {
   background: var(--color-primary);
 }
 
-/* 横向きは、手順名と丸の分だけ動画を低くする */
+/* 横向きは、手順名の分だけ動画を低くする */
 @media (orientation: landscape) {
   /* 矢印が動画のすぐ横に来るように、動画ではなく外側の幅を狭める */
   .carousel-viewport {
-    width: min(100%, calc((100dvh - 340px) * 16 / 9));
+    /* 260px は、動画の上の題名と手順名、下の印の高さの目安 */
+    width: min(100%, calc((100dvh - 260px) * 16 / 9));
     margin: 0 auto;
   }
 
