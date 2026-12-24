@@ -7,6 +7,8 @@
   --color-primary: #1d5fbf; /* 大きいタイトルと、押せる場所 */
   --color-sub: #1f2933; /* 説明文や見出し */
   --color-primary-pressed: #e8f0fc; /* ボタンを押している間の背景 */
+  --color-main-button: #d5ebf2; /* 「設定のしかた」の背景。悪魔の青を薄くした色 */
+  --color-main-button-pressed: #b8dce8;
 }
 
 /* ========== 共通 ========== */
@@ -69,8 +71,22 @@ h1 {
   text-decoration: none;
 }
 
+/* 先に押してほしい「設定のしかた」は、高さと文字を大きくする */
+.menu-button-main {
+  min-height: 360px;
+  background: var(--color-main-button);
+}
+
+.menu-button-main .menu-label {
+  font-size: 3rem;
+}
+
 .menu-button:active {
   background: var(--color-primary-pressed);
+}
+
+.menu-button-main:active {
+  background: var(--color-main-button-pressed);
 }
 
 /* 文字をボタンの中央に置くため、イラストは並びから外して左右の端に固定する */
