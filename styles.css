@@ -1,0 +1,171 @@
+/* ========== 色 ========== */
+:root {
+  --color-background: #ffffff;
+  --color-text: #1f2933;
+  --color-primary: #1d5fbf;
+  --color-primary-pressed: #e8f0fc; /* ボタンを押している間の背景 */
+}
+
+/* ========== 共通 ========== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: -apple-system, "Hiragino Sans", sans-serif;
+  line-height: 1.6;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.25rem;
+  text-align: center;
+}
+
+/* ========== トップ画面 ========== */
+.home {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh; /* iPadのツールバーを除いた高さ */
+  padding: 24px 0; /* 左右の余白を付けず、ボタンを画面幅の75%にする */
+}
+
+.lead {
+  margin: 8px 0 48px;
+  font-size: 1.25rem;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 75%;
+}
+
+.menu-button {
+  position: relative; /* イラストを置く位置の基準 */
+  min-height: 248px; /* イラスト240pxと枠線が収まる高さ */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* padding: 24px; */
+  border: 4px solid var(--color-primary);
+  border-radius: 20px;
+  background: var(--color-background);
+  color: var(--color-primary);
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+}
+
+.menu-button:active {
+  background: var(--color-primary-pressed);
+}
+
+/* 文字をボタンの中央に置くため、イラストは並びから外して左右の端に固定する */
+.menu-button .icon {
+  --icon-size: 240px;
+  --edge-gap: 76px; /* ボタンの端から絵までの余白（左右共通） */
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+/* 画像の中の透明な余白（左 30%、右 30%） */
+.menu-button .icon-left {
+  left: calc(var(--edge-gap) - var(--icon-size) * 0.3);
+}
+
+.menu-button .icon-right {
+  right: calc(var(--edge-gap) - var(--icon-size) * 0.3);
+}
+
+.menu-text {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.menu-description {
+  font-size: 1.25rem;
+  font-weight: normal;
+}
+
+/* ========== 動画ページ ========== */
+.guide {
+  width: 75%;
+  margin: 0 auto;
+  padding: 24px 0 64px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 12px 0; /* 指で押しやすい高さにする */
+  color: var(--color-primary);
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.guide-lead {
+  margin: 8px 0 0;
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.guide-item {
+  margin-top: 48px;
+}
+
+.guide-item h2 {
+  margin: 0 0 16px;
+  font-size: 1.75rem;
+}
+
+.guide-item video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: #000000;
+}
+
+/* ========== iPad縦向き ========== */
+/* ボタンが狭いので、イラストが文字に重ならないように小さくする */
+@media (orientation: portrait) {
+  .menu-button .icon {
+    --icon-size: 140px;
+    --edge-gap: 36px;
+  }
+}
+
+/* ========== iPad横向き ========== */
+/* 画面が低いので余白を詰め、題名と動画が1画面に収まるようにする */
+@media (orientation: landscape) {
+  .guide {
+    padding-top: 8px;
+  }
+
+  .back-link {
+    margin-bottom: 0;
+  }
+
+  .guide-item {
+    margin-top: 32px;
+  }
+
+  .guide-item video {
+    /* 300px は、動画より上にある「戻る」と題名と説明の高さの目安 */
+    width: min(100%, calc((100dvh - 300px) * 16 / 9));
+    margin: 0 auto;
+  }
+}
