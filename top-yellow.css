@@ -1,0 +1,95 @@
+/*
+  黄色基調のトップ画面（top-yellow.html 用）。
+  共通の指定は styles.css を使い、ここでは違うところだけを上書きする。
+*/
+@import url("https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@800&display=swap");
+
+:root {
+  --color-main-button: #ffd43b; /* 「設定のしかた」の背景。悪魔の青が引き立つ黄色 */
+  --color-main-button-pressed: #f2bd0d;
+  --color-devil: #54a2c0; /* 悪魔の絵の青 */
+}
+
+/* ========== トップ画面：遠くから目を引く見た目 ========== */
+.home .menu-button {
+  border: 8px solid var(--color-devil);
+  border-radius: 48px;
+  color: var(--color-sub);
+}
+
+/* 先に押してほしい「設定のしかた」は、大きくして黄色で塗る */
+.home .menu-button-main {
+  min-height: 360px;
+  padding-right: 280px; /* 悪魔の場所を空けて、残りの幅の中央に文字を置く */
+  border-color: var(--color-main-button);
+  background: var(--color-main-button);
+}
+
+.home .menu-button-main:active {
+  border-color: var(--color-main-button-pressed);
+  background: var(--color-main-button-pressed);
+}
+
+.menu-button-main .menu-label {
+  font-size: 4rem;
+  font-weight: 800;
+}
+
+.menu-button-main .menu-description {
+  font-size: 1.5rem;
+}
+
+.menu-button-main .icon-right {
+  --icon-size: 400px;
+  right: -68px; /* 画像の右側の透明な余白の分だけ、外へ出す */
+}
+
+@media (orientation: portrait) {
+  .home .menu-button-main {
+    padding-right: 170px;
+  }
+
+  .menu-button-main .menu-label {
+    font-size: 3rem;
+  }
+
+  .menu-button-main .menu-description {
+    font-size: 1.1rem;
+  }
+
+  .menu-button-main .icon-right {
+    --icon-size: 220px;
+    right: -30px;
+  }
+}
+
+/* ========== スマホなどの狭い画面 ========== */
+/* 文字と絵を横に並べる幅がないので、悪魔を文字の下に置く */
+@media (max-width: 600px) {
+  .home .menu {
+    width: 90%;
+    gap: 16px;
+  }
+
+  .home .menu-button {
+    flex-direction: column;
+    min-height: 0;
+    padding: 24px 12px 12px;
+  }
+
+  .home .menu-button .icon {
+    --icon-size: 160px;
+    position: static;
+    transform: none;
+    order: 1; /* 文字の後ろ（下）に並べる */
+    margin: -16px 0 -24px; /* 画像の上下の透明な余白を詰める */
+  }
+
+  .home .menu-button-main .menu-label {
+    font-size: 2.25rem;
+  }
+
+  .home .menu-button .menu-description {
+    font-size: 1rem;
+  }
+}
